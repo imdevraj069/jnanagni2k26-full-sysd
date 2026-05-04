@@ -1,0 +1,36 @@
+# Dockerfile for Node.js microservices
+# Build arg: SERVICE (auth-service, event-service, result-service, read-service, worker-service)
+# Usage: docker build --build-arg SERVICE=auth-service -f Dockerfile.service .
+
+FROM node:20-alpine
+
+ARG SERVICE
+ENV SERVICE=${SERVICE}
+
+WORKDIR /app
+
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@10.30.0 --activate
+
+# Copy workspace config
+COPY package.json pnpm-lock.yaml ./
+
+# Copy shared packages
+COPY packages/ packages/
+
+# Copy the target service
+COPY services/${SERVICE}/ services/${SERVICE}/
+
+# Restrict workspace to only what's present
+RUN printf 'packages:\n  - "packages/*"\n  - "services/%s"\n' "${SERVICE}" > pnpm-workspace.yaml
+
+# Install dependencies
+RUN pnpm install --no-frozen-lockfile --prod
+
+# Set working directory to the service
+WORKDIR /app/services/${SERVICE}
+
+# Expose default port (can be overridden in docker-compose)
+EXPOSE 3000
+
+CMD ["node", "src/index.js"]

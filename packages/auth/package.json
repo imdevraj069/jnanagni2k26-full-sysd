@@ -1,0 +1,11 @@
+{
+  "name": "@jnanagni/auth",
+  "version": "1.0.0",
+  "description": "Shared authentication utilities",
+  "main": "index.js",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.3.1"
+  }
+}

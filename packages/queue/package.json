@@ -1,0 +1,10 @@
+{
+  "name": "@jnanagni/queue",
+  "version": "1.0.0",
+  "description": "Shared RabbitMQ queue utilities",
+  "main": "index.js",
+  "dependencies": {
+    "amqplib": "^0.10.0",
+    "dotenv": "^16.3.1"
+  }
+}

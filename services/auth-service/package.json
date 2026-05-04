@@ -1,0 +1,22 @@
+{
+  "name": "@jnanagni/auth-service",
+  "version": "1.0.0",
+  "description": "Authentication and User Management Service",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "mongoose": "^9.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.3.1",
+    "@jnanagni/database": "workspace:*",
+    "@jnanagni/auth": "workspace:*",
+    "@jnanagni/queue": "workspace:*",
+    "@jnanagni/logger": "workspace:*"
+  }
+}

@@ -1,0 +1,31 @@
+# Dockerfile for Next.js web app
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@10.30.0 --activate
+
+COPY package.json pnpm-lock.yaml ./
+COPY apps/web/ apps/web/
+COPY packages/ packages/
+
+RUN printf 'packages:\n  - "packages/*"\n  - "apps/web"\n' > pnpm-workspace.yaml
+
+WORKDIR /app/apps/web
+RUN pnpm install --no-frozen-lockfile && pnpm run build
+
+# Production stage
+FROM node:20-alpine
+
+WORKDIR /app/apps/web
+
+COPY --from=builder /app/apps/web/.next ./.next
+COPY --from=builder /app/apps/web/public ./public
+COPY --from=builder /app/apps/web/package.json ./package.json
+
+RUN corepack enable && corepack prepare pnpm@10.30.0 --activate
+RUN pnpm install --prod
+
+EXPOSE 3000
+
+CMD ["pnpm", "start"]

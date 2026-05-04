@@ -1,0 +1,6 @@
+{
+  "name": "@jnanagni/logger",
+  "version": "1.0.0",
+  "description": "Shared logging utilities",
+  "main": "index.js"
+}

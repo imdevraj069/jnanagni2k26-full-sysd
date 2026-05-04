@@ -1,0 +1,20 @@
+{
+  "name": "@jnanagni/read-service",
+  "version": "1.0.0",
+  "description": "Read-optimized Analytics and Dashboard Service",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "mongoose": "^9.3.0",
+    "redis": "^4.6.0",
+    "dotenv": "^16.3.1",
+    "@jnanagni/database": "workspace:*",
+    "@jnanagni/auth": "workspace:*",
+    "@jnanagni/logger": "workspace:*"
+  }
+}

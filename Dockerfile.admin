@@ -1,0 +1,31 @@
+# Dockerfile for Next.js admin dashboard
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@10.30.0 --activate
+
+COPY package.json pnpm-lock.yaml ./
+COPY apps/admin/ apps/admin/
+COPY packages/ packages/
+
+RUN printf 'packages:\n  - "packages/*"\n  - "apps/admin"\n' > pnpm-workspace.yaml
+
+WORKDIR /app/apps/admin
+RUN pnpm install --no-frozen-lockfile && pnpm run build
+
+# Production stage
+FROM node:20-alpine
+
+WORKDIR /app/apps/admin
+
+COPY --from=builder /app/apps/admin/.next ./.next
+COPY --from=builder /app/apps/admin/public ./public
+COPY --from=builder /app/apps/admin/package.json ./package.json
+
+RUN corepack enable && corepack prepare pnpm@10.30.0 --activate
+RUN pnpm install --prod
+
+EXPOSE 3000
+
+CMD ["pnpm", "start"]
